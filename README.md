@@ -15,7 +15,7 @@ al empezar la partida vía `raw.githubusercontent.com`, sin autenticación ni se
   se commitea; entra en la build vía config local.
 - **Semilla**: exportación del *global store* curado del pipeline `gitster`.
 
-## Contrato de datos (propuesta, aún no fijado)
+## Contrato de datos
 
 Clave de identidad: **ISRC** como principal, `spotify_track_id` como *fallback* (la misma
 canción tiene muchos track IDs).
@@ -31,5 +31,8 @@ canción tiene muchos track IDs).
 }
 ```
 
-> Estado: **sin sembrar todavía**. El esquema es una propuesta; se cierra cuando montemos
-> la exportación desde el global store. Ver `VISION.md` en el repo de la app.
+> Estado: **sembrado** (2026-07-18) desde el global store real: ~13k canciones. Es
+> **baseline + overrides curados** (los `year_override` manuales ya van aplicados y ganan
+> sobre la fecha de Spotify). El resto se irá curando in-situ durante las partidas —
+> muchos años baseline ya son correctos y no necesitan curación. Generado con
+> `gitster/pipeline/scripts/export_years.py`.
